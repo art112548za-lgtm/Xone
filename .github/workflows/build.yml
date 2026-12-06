@@ -1,0 +1,20 @@
+name: build-exe
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publish
+        run: dotnet publish XoneUncrownedKings.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
+      - name: Rename
+        run: Copy-Item publish/XoneUncrownedKings.exe "XONE UNCROWNED KINGS.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: XONE-UNCROWNED-KINGS
+          path: XONE UNCROWNED KINGS.exe
